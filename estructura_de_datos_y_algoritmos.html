@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <title>Estructura de Dades i Algoritmes - Pla d'estudi</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Enginyeria<br><small>Informàtica</small></h2>
+            </div>
+            <a href="index.html">🏠 Inici</a>
+            <a href="bases_datos.html">🗄️ Bases de Dades</a>
+            <a href="estructura_datos.html" class="active">🌳 Estructura de Dades y Algoritmes</a>
+            <a href="sistemas_operativos.html">💻 Sistemes Operatius</a>
+            <a href="arquitectura.html">⚡ Interfícies de Computadors</a>
+        </nav>
+
+        <main class="main-content">
+            <h1>Estructura de Dades i Algoritmes</h1>
+
+            <div class="tip">
+                <strong>Objectiu:</strong> Apendre la lògica darrera diferents <strong>algoritmes</strong>.<br>
+                <strong>Estrategia:</strong> Investigar quins algoritmes son els que apareixen més.
+            </div>
+
+            <div class="deadline-box">
+                <div class="deadline-header">
+                    <h2>Bloc 1: Anàlisis d'algoritmes</h2>
+                    <span class="deadline-tag">Estudiar a fons el Teorema Mestre</span>
+                </div>
+
+                <h3>1. Notació asimptòtica</h3>
+                <figure>
+                  <img src="EDA/IMG_analisis/creix.png" alt="Ordre creixament">
+                  <figcaption>Ordre creixament de les funcions més usades</figcaption>
+                </figure>
+                <hr class="separador">
+
+                <h3>2. Big O Notation</h3>
+                <hr class="separador">
+
+                <h3>3. Algoritmes Iteratius</h3>
+                <p>Per tal de trobar el cost total de la funció, s'ha de sumar, linia a linia el cost de cada una. És pot
+                resoldre més facilment, ja que podem anar directament als bucles o a les operacions amb cost més alt, calcular
+              aquests i ja tenim el cost total, ja que els altres son negligibles</p>
+                <hr class="separador">
+
+                <h3>4. Algoritmes Recursius</h3>
+                <p>El més important aqui és estudiar el <strong>Teorema Mestre</strong>. Per això, el primer que fem,
+                és identificar la crida recursiva, i mirar si per cada iteració, crida <strong>n-c</strong> o <strong>n/c</strong>.</p>
+                <figure>
+                  <img src="EDA/IMG_analisis/resta.png" alt="teorema mestre1">
+                  <figcaption>Teorema Mestre per a n-c</figcaption><br>
+                  <img src="EDA/IMG_analisis/div.png" alt="Ordre creixament">
+                  <figcaption>Teorema Mestre per a n/c</figcaption>
+                </figure>
+            </div>
+
+            <div class="deadline-box">
+                <div class="deadline-header">
+                    <h2>Bloc 2: Divide and Conquer</h2>
+                    <span class="deadline-tag">Apendre com actuen els algoritmes principals</span>
+                </div>
+
+                <h3>1. Introdució</h3>
+                <p>És una estructura de resolució d'algoritmes que divideix el problema en parts més petites de forma recursiva, fins a resoldre el problema </p>
+                <figure>
+                  <img src="EDA/IMG_DC/divide_conquer_esquema.png" alt="Esquema">
+                  <figcaption>Estructura en pseudocodi</figcaption>
+                </figure>
+                <p>Per tal de calcular-ne el cost, utilitzem el teorema mestre vist en el tema anterior, concretament el de la divisió, ja que en això consisteix</p>
+
+                <figure>
+                  <img src="EDA/IMG_DC/master.png" alt="Esquema">
+                  <figcaption>Cost del Divide and Conquer</figcaption>
+                </figure>
+                <hr class="separador">
+                <h3>2. Binary Search</h3>
+                <p>El principal algoritme de <strong>cerca</strong>, que consisteix en anar dividint recursivament el vector.
+                A cada iteració es queda amb una meitat del vector, comparant cada una de les meitats, es queda amb una, i així fins a trobar el valor.</p>
+                <p>Cal recalcar que el vector ha d'estar ordenat previament!</p>
+                <figure>
+                  <img src="EDA/IMG_DC/binary.png" alt="Esquema">
+                  <figcaption>Estructura del Binary Search</figcaption>
+                </figure>
+                <p>El cost de l'algoritme, calculat amb el teorema mestre, és <strong>θ(log(n))</strong></p>
+                <hr class="separador">
+
+                <h3>3. MergeSort</h3>
+                <p>Aquest algoritme d'ordenació, utilitza una funció externa <strong>split</strong> per dividir en dos el vector tractat.
+                Després l'algoritme tracta recursivament cada una de les meitats. Un cop està tot dividit en elements individuals, es van
+                ajuntant de dos en dos mentres s'ordenen entre ells, s'ajunten amb la funció merge. El seu esquema és el següent:
+              </p>
+              <figure>
+                <img src="EDA/IMG_DC/merge.png" alt="Esquema">
+                <figcaption>Esquema MergeSort</figcaption>
+                <br>
+                <img src="EDA/IMG_DC/split_merge.png" alt="Esquema">
+                <figcaption>Funció auxiliar</figcaption>
+              </figure>
+              <p>El cost de l'algoritme és <strong>θ(nlog(n))</strong></p>
+              <figure>
+                <img src="EDA/IMG_DC/exemple_merge.png" alt="Esquema">
+                <figcaption>Exemple MergeSort</figcaption>
+              </figure>
+              <hr class="separador">
+
+              <h3>4. QuickSort</h3>
+              <p>L'algoritme QuickSort, escull un pivot i a partir d'aquest ordna per meitats, aquest és escollit novament quan una de les meitats ja està ordenada.</p>
+              <figure>
+                <img src="EDA/IMG_DC/quick.png" alt="Esquema">
+                <figcaption>Esquema QuickSort</figcaption>
+                <br>
+                  <img src="EDA/IMG_DC/partition.png" alt="Esquema">
+                  <figcaption>Funció auxiliar</figcaption>
+                </figure>
+                <p>El cost del QuickSort és molt irregular, ja que el pivot està ben situat (per la meitat) donarà un cost de <strong>θ(nlog(n))</strong>, en canvi si està molt desaquilibrat, el cost augmenta fins a <strong>θ(n^2)</strong>.</p>
+                <hr class="separador">
+
+                <h3>5. Selection Sort</h3>
+                <p>El cost de l'algoritme, calculat amb el teorema mestre, és <strong>θ(n^2)</strong> en qualsevol cas</p>
+                <hr class="separador">
+
+                <h3>6. Altres algoritmes</h3>
+                <p>Altres algoritmes que hem de coneixer son:</p>
+                <ul>
+                  <li><strong>Karatsuba's algorithm</strong>: Serveix per multiplicar dos numeros, té un cost de <strong>θ(n^2)</strong></li>
+                  <li><strong>Strassen's algorithm</strong>: Serveix per fer la multiplicació de matrius, té un cost de <strong>θ(n^3)</strong></li>
+
+                </ul>
+                <hr class="separador">
+              <a href="https://www.toptal.com/developers/sorting-algorithms">https://www.toptal.com/developers/sorting-algorithms</a>
+            </div>
+
+
+
+            <div class="deadline-box">
+                <div class="deadline-header">
+                    <h2>Bloc 3: Diccionaris</h2>
+                    <span class="deadline-tag">Estudiar el comportament del BST i AVL</span>
+                </div>
+
+                <h3>1. Binaty Search Trees (BST)</h3>
+
+                <p>L'altura en un BST és de <strong>θ(n)</strong> com a màxim (pitjor cas)</p>
+                <figure>
+                  <img src="EDA/IMG_Diccionaris/BST.png" alt="Esquema">
+                  <figcaption>Esquema BST</figcaption>
+                </figure>
+
+
+                <hr class="separador">
+                <h3>2. AVL</h3>
+                <p>L'altura en un AVL és de <strong>θ(log(n))</strong>, ja que la característica d'aquest arbre és que està anivellat.</p>
+                <p>La part més important i rellevant dins els AVL és el tema de les rotacions. Particularment s'utilitzen quan
+                inserim o esborrem algun element, per lo que l'arbre ens queda en desigualtat.</p>
+                <figure>
+                  <img src="EDA/IMG_Diccionaris/ins_rot.png" alt="Esquema">
+                  <figcaption>Exemple rotació per inserció</figcaption>
+                </figure>
+                <p>Tenim 4 rotacions disponibles, que depenen de l'estructura de l'arbre:</p>
+                <ul>
+                  <li><strong>RR</strong>: El nou node està a la dreta del fill dret, per lo que fem una rotació a la dreta</li>
+                  <li><strong>LL</strong>: El nou node està a l'esquerra del fill esquerra, per lo que fem una rotació a l'esquerra</li>
+                  <li><strong>RL</strong>: El nou node està a l'esquerra del fill dret, per lo que el fill rota a la dreta i el pare a l'esquerra</li>
+                  <li><strong>LR</strong>: El nou node està a la dreta del fill esquerra, per lo que el fill rota a l'esquerra i el pare a la dreta</li>
+                </ul>
+                <a href="https://www.youtube.com/watch?v=U37lF8o3xoU">https://www.youtube.com/watch?v=U37lF8o3xoU</a>
+                <figure>
+                  <img src="EDA/IMG_Diccionaris/exemple_rotacio.png" alt="Esquema">
+                  <figcaption>Exemple de rotació</figcaption>
+                </figure>
+
+                <p>Els codis per inserir i esborrar nodes en els AVL és important entendrel's:</p>
+                <figure>
+                  <img src="EDA/IMG_Diccionaris/ins.png" alt="Esquema">
+                  <figcaption>Codi Inserció</figcaption>
+                    <img src="EDA/IMG_Diccionaris/del.png" alt="Esquema">
+                    <figcaption>Codi Esborrat</figcaption>
+                  </figure>
+              </div>
+
+
+              <div class="deadline-box">
+                  <div class="deadline-header">
+                      <h2>Bloc 4: Priority Queues</h2>
+                      <span class="deadline-tag">Estudiar el comportament del BST i AVL</span>
+                  </div>
+
+                  <h3>1. Binaty Search Trees (BST)</h3>
+
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bases de Datos - Pla d'estudi</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>Enginyeria<br><small>Informàtica</small></h2>
+        </div>
+        <a href="index.html">🏠 Inici</a>
+        <a href="bases_datos.html" class="active">🗄️ Bases de Dades</a>
+        <a href="estructura_datos.html">🌳 Estructura de Dades y Algoritmes</a>
+        <a href="sistemas_operativos.html">💻 Sistemes Operatius</a>
+        <a href="arquitectura.html">⚡ Interfícies de Computadors</a>
+    </nav>
+
+    <main class="main-content">
+        <h1>Bases de Dades (BD)</h1>
+
+        <div class="tip">
+            <strong>Objectiu:</strong> Apendre a operar amb bases de dades <strong>relacionals</strong>.<br>
+            <strong>Estrategia:</strong> Pràctica mecànica d'examens anteriors.
+        </div>
+
+
+
+        <div class="deadline-box">
+            <div class="deadline-header">
+                <h2>Bloc 3: SQL Avançat</h2>
+                <span class="deadline-tag">Paraules claus a l'hora de resoldre</span>
+            </div>
+
+            <h3>1. Paraules Clau</h3>
+            <ul>
+                <li><strong>GROUP BY / HAVING:</strong> Úsalo siempre que filtres el resultado de un COUNT o SUM.</li>
+                <li><strong>NOT EXISTS:</strong> La herramienta más potente para consultas complejas.</li>
+                <li><strong>Vistas Actualizables:</strong> Solo si es sobre 1 tabla, sin agregados (SUM, COUNT) y sin DISTINCT.</li>
+            </ul>
+            <h3>2. Consejos</h3>
+            <p>
+              Patrón: "Todos los X que no han hecho Y": No uses != -> Usa NOT EXISTS.</p>
+              <div class="contenedor-codigos">
+
+                <pre class="codigoesq">
+                  <code>
+SELECT * FROM TablaA A WHERE NOT EXISTS (SELECT *
+FROM TablaB B WHERE A.id = B.id AND B.condición = 'Y')
+</code></pre></div>
+
+<p>
+              El patrón "Maximo/Mínimo": Si te piden el producto mas caro no uses ORDER BY ... LIMIT 1 (a menys que el profe ho permeti). L'estàndard és: WHERE preu >= ALL (SELECT preu FROM productes).
+            </p>
+
+            <div class="exam-ref">
+                <strong>📝 Ejercicios Obligatorios:</strong><br>
+                - SQL: Ej. 1.1 y 1.2 (pág. 1), Ej. 1 (pág. 52).<br>
+            </div>
+        </div>
+
+        <div class="deadline-box">
+            <div class="deadline-header">
+                <h2>Bloc 5: Procediments emmagatzemats i Disparadors en PL/pgSQL</h2>
+                <span class="deadline-tag">Diferenciar els paràmetres dels Triggers</span>
+            </div>
+            <h3>1. Procediments</h3>
+            <p>S'han de tractar com les funcions de tota la vida, serveixen per fer una mateixa funció varies vegades.</p>
+            <p>Tenen una estructura molt mecanitzable:</p>
+
+            <figure>
+              <img src="BD/img_procediments/format.png" alt="Esquema de les funcions en PL/pgSQL">
+              <figcaption>Esquema de les funcions en PL/pgSQL</figcaption>
+            </figure>
+
+            <p>Quan es volen retornar més d'un resultat, s'utilitza el terme <strong>SETOF</strong>, que indica més d'una sortida,
+              també s'ha d'afegir al final dels return, el terme <stromg>NEXT</strong> per tal d'indicar que és un dels diferents pròxims
+                resultats.</p>
+
+                <figure>
+                  <img src="BD/img_procediments/exemple+setof.png" alt="SETOF">
+                  <figcaption>Exemple d'utilització del SETOF</figcaption>
+                </figure>
+
+                <p>Es poden crear nous <strong>tipus</strong> com les struct en C++. Serveixen per agrupar diferens variables dins
+                un mateix valor. S'utilitza per retornar més d'un valor.</p>
+                <p>La seva sintaxis és la següent:</p>
+                <figure2>
+                  <img src="BD/img_procediments/tipus.png" alt="SETOF">
+                  <figcaption>Exemple creació de tipus</figcaption>
+                </figure2>
+
+                <p>Per tal d'assignar valors a una variable, tenim diferents mètodes, però el que utilitzem més és amb la sentència <strong>SELECT</strong>:</p>
+                <div class="contenedor-codigos">
+
+                  <pre class="codigo">
+                    <code>
+SELECT ciutat INTO ciutat_client
+FROM clients
+WHERE dni=dni_client;
+</code></pre></div>
+                <p>La variable <strong>FOUND</strong> comença amb un valor de FALSE, i canvia segons sigui la sentència, per
+                reconeixer si ha afectat o no i si hi ha hagut o no canvi.</p>
+
+                <ul>
+                  <li><strong>SELECT</strong>: Retorna CERT si ha trobat alguna fila amb les condicions</li>
+                  <li><strong>INSERT</strong>: Retorna CERT si ha inserit correctament la fila</li>
+                  <li><strong>FOR</strong>: Retorna CERT si ha iterat</li>
+                </ul>
+
+                <p>Els errors s'han de tractar sempre en els procediments emmagatzemats, i en podem tenir de dos clases, <strong>els causats per l'usuari</strong> i els <strong>predefinits per al mateix SGBD</strong></p>
+                <p>Sempre començarem declarant el bloc <strong>EXCEPTION</strong>, dins del qual hi posem les clausules del <strong>RAISE EXCEPTION</strong> amb les condicions de cada una</p>
+                <figure>
+                  <img src="BD/img_procediments/exceptions.png" alt="SETOF">
+                  <figcaption>Exemple EXCEPTIONS</figcaption>
+                </figure>
+                <p>Exemples: </p>
+                <figure>
+                  <img src="BD/img_procediments/exemple.png" alt="Exemple1">
+                  <figcaption>Exemple1</figcaption>
+                  <br>
+                  <img src="BD/img_procediments/exemple2.png" alt="Exemple2">
+                  <figcaption>Exemple2</figcaption>
+                  </figure>
+
+                <hr class="separador">
+
+                <h3>2. Disparadors</h3>
+
+                <p>La sintaxis dels triggers es confforma basat en l'esquema següent:</p>
+
+                <figure>
+                  <img src="BD/img_trigger/format.png" alt="Format">
+                  <figcaption>Sintaxis dels Triggers</figcaption>
+                </figure>
+                <br>
+
+                <p>Es molt important l'ordre d'execució i la visibilitat en els Triggers, ja que canvia molt el resultat si
+                ho executem abans o després de fer saltar el disparador. En aquest esquema podem veure com i quan s'executa en cada cas:</p>
+
+                <figure>
+                  <img src="BD/img_trigger/Defs.png" alt="Esquema ordre">
+                  <figcaption>Esquema de l'ordre d'execució i visibilitat</figcaption>
+                </figure>
+                <br>
+
+<p>Obviament, en cas de <strong>Rollback</strong> o en cas que incompleixi alguna de les <strong>Restriccions d'Integritat</strong>
+, es desfan els canvis provocats per el Trigger, així com qualsevol cosa conseqüència d'aquest.</p>
+<p>En els Procediments especifics per als Disparadors, la sintaxis és un pel diferent, ja que el tipus a retornar és sempre un <strong>TRIGGER</strong>
+, i al retornar un valor, només pot ser: <strong>NULL, NEW o OLD</strong></p>
+<p>Abans de veure aquestes variables, hem de tenir en compte que també tenim, per accedir dins la funció, la variable <strong>TG_OP</strong>, que ens
+ diu quin ha sigut l'esdeveniment que ha fet saltar el disparador, ja sigui <strong>INSERT, DELETE o UPDATE</strong>.</p>
+
+ <figure>
+   <img src="BD/img_trigger/tgop.png" alt="TG_OP">
+   <figcaption>Exemple d'utilització de la variable TG_OP</figcaption>
+ </figure>
+ <br>
+
+ <p>Com hem dit abans, les variables a les que podem accedir dins un procediment que retorna un Trigger, son específiques, i a part
+   de <strong>TG_OP</strong> son les següents per cada cas: </p>
+
+   <figure>
+     <img src="BD/img_trigger/Variables.png" alt="Variables dins la funció">
+     <figcaption>Quant val cada variable dins els procediments?</figcaption>
+   </figure>
+   <br>
+
+   <p>I també es poden classificar per saber que hem de <strong>retornar</strong> en cada cas, i com afecta:</p>
+
+   <figure>
+     <img src="BD/img_trigger/return.png" alt="Return">
+     <figcaption>Que retornem en cada cas?</figcaption>
+   </figure>
+   <br>
+   <p>Finalment, un exemple complert per consolidar. Tot i que en les disapositives de classe hi han molts exemples per cada cas.</p>
+
+   <figure>
+     <img src="BD/img_trigger/exemple.png" alt="Exemple">
+     <figcaption>Exemple</figcaption>
+   </figure>
+
+            <div class="exam-ref">
+                <strong>📝 A practicar (ExamensBD.pdf):</strong><br>
+                - Triggers: Ej. 2 (pág. 3), Ej. 3 (pág. 14 - OJO: Solución incremental).<br>
+            </div>
+        </div>
+
+        <div class="deadline-box">
+            <div class="deadline-header">
+                <h2>Bloc 6: Programació en JDBC</h2>
+                <span class="deadline-tag">Deadline: 26 Diciembre</span>
+            </div>
+            <h3>1. Definició</h3>
+            <p> JDBC és una API, que resumidament, ens permet comunicar un codi en Java, amb bases de dades mitjançant carides
+              a mètodes. Implementem les sentències SQL en <strong>Strings</strong>, que passarem a aquests mètodes.</p>
+
+              <p>Les dos formes de comunicar-nos amb la base de dades, és o utilitzant <strong>Statment</strong> o bé <strong>PreparedStatment</strong>:</p>
+
+              <figure>
+                <img src="BD/img_JDBC/comparacio.png" alt="comparar">
+                <figcaption>Comparació entre Statment i PreparedStatment</figcaption>
+              </figure><br>
+              <hr class="separador">
+
+              <h3>2. Tractament de resultats (ResultSet)</h3>
+<p>Tant si utilitzem Statment o PreparedStatment, les consultes sempre donaran un objecte de la classe <strong>ResultSet</strong>,
+que retorna el/s valor/s que buscavem:</p>
+
+<figure>
+  <img src="BD/img_JDBC/resultset.png" alt="ResultSet">
+  <figcaption>Definició ResultSet</figcaption>
+  <br><br>
+    <img src="BD/img_JDBC/exemple_resultset.png" alt="comparar">
+    <figcaption>Exemple ResultSet</figcaption>
+  </figure><br>
+
+  <p>A les variables declarades, els hi podem associar un valor extret directament del ResultSet, amb la funció <strong>getXXX(nom_variable)</strong>, on XXX és el tipus de la variale.
+  Es pot veure en l'exemple anterior, tractant el ResultSet.</p>
+  <p>També hem de mirar, sempre que no sigui una clau primària, si el resultat d'aquest getXXX no es null, ja que si o és
+  hem de tractar el cas apart, indicant per la sortida que no té aquell valor en concret, que no existeix.</p>
+  <p>A l'hora de cridar n.grtInt(3), és important inmediatament després fer <strong>n.wasnull()</strong>, per assegurar-nos que estem
+    passant d'un 0 en SQL a un 0 en Java, i no un NULL en SQL a un 0 en Java (en Java no existeix el valor NULL per als int)</p>
+    <hr class="separador">
+
+    <h3>3. Errors i Exepcions</h3>
+    <p>Els errors es donen en forma d'exepcions de la classe SQLException</p>
+    <div class="contenedor-codigos">
+
+      <pre class="codigo">
+        <code>
+public class progrEx1 {
+  public static void main (String[] args) {
+    try {
+          // Connexió a la base de dades
+          // Consultes-modificacions
+          // Desconnexió
+    }
+    catch (SQLException se) {
+          System.out.println ("Error connexió");
+    }
+  }
+}
+
+</code></pre></div>
+    <figure>
+      <img src="BD/img_JDBC/excepcions.png" alt="ResultSet">
+      <figcaption>Exepcions en JDBC</figcaption>
+    </figure>
+    <hr class="separador">
+
+<h3>4. Resum</h3>
+  <p>⚙️ Trucs de Mecanització (Errors a detectar): Si et demanen "criticar el codi" o "millorar-lo", busca aquests 3 errors clàssics:</p>
+<ul>
+  <li>Problema N+1: Fer una consulta SQL dins d'un bucle while(rs.next()). Solució: Fes un JOIN a la consulta principal.</li>
+
+  <li>Injecció SQL: Concatenar strings ("WHERE id = " + id). Solució: Usar PreparedStatement i setInt/setString.</li>
+
+  <li>Recursos: No tancar rs.close(), stmt.close() o no fer conn.commit().</li>
+</ul>
+<figure>
+  <img src="BD/img_JDBC/resum.png" alt="ResultSet">
+  <figcaption>Resum de JDBC</figcaption>
+  <br>
+  <img src="BD/img_JDBC/recordatori.png" alt="ResultSet">
+  <figcaption>Xuletari donat als examens</figcaption>
+</figure>
+
+            <div class="exam-ref">
+                <strong>📝 A practicar (ExamensBD.pdf):</strong><br>
+                - JDBC: Ej. 1 (pág. 64), Ej. 1 (pág. 159).
+            </div>
+        </div>
+
+<div class="deadline-box">
+    <div class="deadline-header">
+        <h2>🚀 Tema 8: Transaccions</h2>
+              <span class="deadline-tag">Enfocament quasi 100% pràctic</span>
+            </div>
+            <h3>1. Interferències entre Transaccions</h3>
+            <ul>
+              <li><strong>Actualització perduda</strong>: Es produeix quan es perd el canvi que ha efectuat una operació d'escriptura</li>
+              <figure>
+                <img src="BD/img_transaccions/actualitzacio_perduda.png" alt="Actualització perduda">
+                <figcaption>Actualització perduda</figcaption>
+              </figure>
+              <li><strong>Lectura no confirmada</strong>: Es produeix quan una transacció llegeix una dada que ha estat modificada però no confirmada</li>
+              <figure>
+                <img src="BD/img_transaccions/lectura_no_confirmada.png" alt="Lectura no confirmada">
+                <figcaption>Lectura no confirmada</figcaption>
+              </figure>
+              <li><strong>Lectura no repetible</strong>: Es produeix quan una trasacció llegeix dues vegades una dada, i el valor és diferent en ambdós</li>
+              <figure>
+                <img src="BD/img_transaccions/lectura_no_repetible.png" alt="Lectura no repetible">
+                <figcaption>Lectura no repetible</figcaption>
+              </figure>
+              <li><strong>Anàlisis inconsistent</strong>: Es produeix quan per dos transaccions diferents, tenen versions diferents d'un mateix compte.
+                <figure>
+                  <img src="BD/img_transaccions/analisis_inconsistent.png" alt="Anàlisis Inconsistent">
+                  <figcaption>Anàlisis Inconsistent</figcaption>
+                </figure>
+                <ul><li><strong>Fantasmes</strong>: A una primera lectura tenim uns valors, donada una transferencia T, modifiquem o creem algun valor</li></ul>
+                <figure>
+                  <img src="BD/img_transaccions/fantasma.png" alt="Fantasmes">
+                  <figcaption>Fantasmes</figcaption>
+                </figure>
+              </li>
+            </ul>
+            <hr class="separador">
+<h3>2. Serialitzabilitat</h3>
+<p>La serialitzabilitat considera que les transaccions estan formades per dos tipus d’accions, de lectura (R(G)) o d'escriptura(W(G))</p>
+<figure>
+  <img src="BD/img_transaccions/granul.png" alt="granul">
+  <figcaption>Representació d'un granul</figcaption>
+</figure>
+
+<p>Per tenir una ideia més clara de com funcionen aquestes operacions, podem comparar-les amb l'SQL basic amb el que hem estat treballant</p>
+<figure>
+  <img src="BD/img_transaccions/operacions_sobre_granuls.png" alt="granul">
+  <figcaption>Traducció de les operacions sobre grànuls</figcaption>
+</figure>
+<p>Un <strong>horari</strong> o <strong>hitsòria</strong> és l'esquema que representa les transaccions fins al moment</p>
+<p>Aquest es pot anomenar <strong>horari serial</strong> si no hi han encavalcaments entre les accions de les transaccions:</p>
+<figure>
+  <img src="BD/img_transaccions/horari_serial.png" alt="granul">
+  <figcaption>Horari serial</figcaption>
+</figure>
+
+<p>Dues accions es consideren <strong>conflictives</strong> o <strong>no commutables</strong> si pertanyen a transaccions diferents
+i l'ordre pot afectar la perspectiva d'una de les transaccions</p>
+<p>El <strong>Graf de precedències</strong> mostra en forma de graf, les relacions entre les transaccions amb les que treballem.
+Si el graf és acíclic, estem trebalant amb un horari serialitzable, en canvi si és cíclic, l'horari no és serialitzable i conté una interferència.</p>
+<hr class="separador">
+
+<h3>3. Reserves i recuperabilitat</h3>
+<p>Per tal d'assegurar-nos que una transacció T1 no influeix mentres que una T2 està treballant, implementarem les <strong>reserves</strong>.</p>
+<p>Hi han dues modalitats depenent de quins objetius de bloqueig tinguem:</p>
+<ul>
+<li><strong>Modalitat compartida(S)</strong>: Aquesta permet fer lectures</li>
+<li><strong>Modalitat exculisva(X)</strong>: Aquesta pernet fer lectures i escriptures</li></ul>
+<figure>
+  <img src="BD/img_transaccions/control_reserves.png" alt="granul">
+  <figcaption>Control de reserves</figcaption>
+</figure>
+
+<br>
+<figure><img src="BD/img_transaccions/exemple_comentat.png" alt="granul">
+<figcaption>Exemple d'ús de reserves</figcaption>
+</figure>
+
+<p>Tot i això, no ens assegura que no hi hagin interferències</p>
+<figure>
+  <img src="BD/img_transaccions/exemple_reserva.png" alt="granul">
+  <figcaption>Reserva amb interferència</figcaption>
+</figure>
+
+<p>Per poder aïllar correctament les transaccions, necesitem aplicar altres mètodes, com per exemple el <strong>PR2F</strong>, que no ens divideix les reserves en
+dues parts, primer fem tots els LOCK que necesitem, amb la seva modalitat correcte, i després tots els UNLOCK. Així, quan començem
+ammb els UNLOCK, no trobarem cap altre LOCK de cap T.</p>
+<p>Tot i així, el més imporant és que al final es fagi commit, ja que sinó, tindrem probablement alguna interferència:</p>
+<figure><img src="BD/img_transaccions/reserva_PR2F.png" alt="granul">
+<figcaption>Interferència tot i tenir PR2F</figcaption>
+</figure>
+<p>Llavors la solució és un PR2F estricte, que no executa la premisa UNLOCK fins arribar al final de la Transferència</p>
+        <hr class="separador">
+
+<h3>4. Nivells d'aïllament</h3>
+<p>Per confirmar que no tenim problemes amb algunes interferències, existeixen els diferents nivells d'aillament, que
+depenent de a quin nivell ens trobem, ens permetrà assegurar-nos que no es produirà segons quina interferència.</p>
+
+<figure><img src="BD/img_transaccions/nivells_d'aillament.png" alt="granul">
+<figcaption>Nivells d'aïllament i quines interferències bloquejen</figcaption>
+</figure>
+
+<br>
+
+<figure><img src="BD/img_transaccions/nivell_d'aillament2.png" alt="granul">
+<figcaption>Descripció dels nivells d'aïllament</figcaption>
+</figure>
+
+<p>El problema principal que tenim a l'hora d'utilitzar reserves son les <strong>abraçades mortals</strong>, que es produeixen quan, surgeixen
+esperes indefinides. Ja que cada transacció depén d'una altra, i així formant un bucle.</p>
+<figure><img src="BD/img_transaccions/esperes_indefinides.png" alt="granul">
+<figcaption>Exemple d'una abraçada mortal</figcaption>
+</figure>
+
+<p>Per tal de resoldre aquestes abraçades mortals, tenim 3 mètodes:</p>
+<ul>
+<li>Prevenir-les abans que es produeixin.</li>
+<li>Detectar-les un cop d'hagin produït: Això ho farem dibuixant el graf de precedències, i detectant qualsevol cicle que pugui ser perillós.</li>
+<li>Definir un temps d'espera màxim, que un cop superat, cancel·li la transacció. Posteriorment l'examinarem.</li>
+
+</ul>
+</div>
+
+<div class="deadline-box">
+    <div class="deadline-header">
+        <h2>Bloc 9: Emmagatzematge i mètodes d'accés a la BD</h2>
+        <span class="deadline-tag">Món lògic és SQL, món físic el disc</span>
+    </div>
+
+    <h3>1. Nivell físic</h3>
+<p>A nivell físic, tenim 3 components esencials:</p>
+<ul>
+<li><strong>Fitxer</strong>: Unitat gloval amb la qual el SO gestiona les dades (Comparable a les taules)</li>
+<li><strong>Extensió</strong>: Unitat d'adquisició d'espai per cada fitxer</li>
+<li><strong>Pàgina</strong>: Component físic més petit, conté i emmagatzema les dades (Dins de cada pàgina, el disc llegeix múltiples files de SQL)</li>
+</ul>
+
+<p>La pàgina es pot veure de dos formes, o bé com a <strong>unitat de transport de dades d'entrada/sortida</strong>, o bé com
+ a <strong>unitat d'organització</strong> d'aquestes dades, on es pot accedir a cada pàgina individualment, que tenen longitud de 8K.</p>
+<p>Les files començen amb una capçalera on es guarda informació sobre aquesta (longitud total, identificador de la taula)</p>
+<p>El camp és l'atribut de cada tupla, on la seva capçalera ens dona informació (null o not null) i el contingut ens dona el valor.</p>
+
+<hr class="separador">
+
+<h3>2. Niell virtual</h3>
+<p>Aquest nivell s'utilitza per relacionar el nivell físic amb el lògic</p>
+<p>Normalment per cada taula se li assigna un <strong>Espai Virtual (EV) </strong>a cada taula, però un EV pot tenir més d'una taula assignada.</p>
+<p>Es pot entendre l'espai virtual com a un conjunt de pàgines virtuals que es relacionen 1 a 1 amb les del nivell físic</p>
+<p>Tipus d'espais virutals</p>
+<ul>
+<li><strong>Espai de taules</strong>: Per taules no molt grans, i per SELECT eficients</li>
+<li><strong>Espai d'agrupació</strong>: Per taules relacionades, JOIN eficient</li>
+<li><strong>Espai fragmentat</strong>: Per taules molt grans, s'asocia cada taula a un fitxer diferent per optimitzar l'accés</li>
+<li><strong>Espai d'objectes grans</strong>: Els objectes grans s'emmagatzemen separadament, no hi han mai dos en un mateix fitxer</li>
+</ul>
+
+<hr class="separador">
+
+<h3>3. Mètodes d'accés i implementació</h3>
+<p>Accés per posició</p>
+<ul>
+  <li><strong>Directe</strong>: Obtenir una pàgina amb un número determinar. EX: Insert into Empleats values (25, ‘Joan’, 150, 2000). El seu cost és <strong>1 pàgina</strong></li>
+  <li><strong>Seqüencial</strong>: Obtenir les pàgines d'un espai seguint l'ordre de paginació. EX: Select * from Empleats. El seu cost és <strong>N pàgines</strong></li>
+</ul>
+
+<p>Accés per valor</p>
+<ul>
+  <li><strong>Directe</strong>: Obtenir les files que tenen un valor determinat</li>
+  <li><strong>Seqüencial</strong>: Obtenir les files, en ordre, de les files que compleixen els valors d'un atribut</li>
+</ul>
+<p>Accés per diversos valors</p>
+<p>Aquests només varien dels anteriors en que compleixen les condicions de més d'un atribut. EX: Select * from Empleats where despatx=150 and sou=2000</p>
+<p>Per tal d'implementar-los, s'utilitzen unes estructures de dades auxiliars anomenades <strong>ÍNDEX</strong></p>
+<p>Aquests s'utilitzen com els índexs dels llibres, és més eficient fer les búquedes sobre els índexs que sobre les dades directament</p>
+<p>La forma d'estructurar aquests índexs son els <strong>Arbre B+</strong></p>
+
+<hr class="separador">
+
+<h3>4. Arbres B+</h3>
+<p>És un arbre equilibrat, on totes les seves dades estan a les fulles, al nivell inferior. Els nivells intermedis serveixen només per guiar.</p>
+<p>Cost: <strong>h</strong> (alçada)</p>
+
+<p>Les formes d'accés:</p>
+<ul>
+  <li><strong>Escaneig seqüencial</strong>: S'usa quan no hi han índexs, o quan ens demanen la gran majoria de dades. El seu cost és P (número de pàgines)</li>
+  <li><strong>Índex no agrupat</strong>: Tens un índex, però no estan ordenades les dades, així que has d'anar fent salts al disc. El seu cost és h + D (índex + dades), si D és molt alt, pot ser ineficient</li>
+  <li><strong>Índex agrupat</strong>: Les dades estan ordenades físicament, es busca el primer element en l'índex h, i després al estar ordeant, s'obté la resta de dades. Es llegeixen pàgines de dades senceres de cop. El càclul del cost és h + D/B (B és quantes files hi han per pàgina màxim)"</li>
+  <li><strong>Intersecció de RIDs</strong>: Al tenir dos paràmetres a buscar, amb índexs separats, obtens la llista de RIDs de cada un d'ells, mires els que coincideixen, i finalment els vas a buscar de forma seqüencial. El cost és la suma dels índexs per separat + D (les dades finals obtingudes)</li>
+
+</ul>
+</div>
+
+
+
+
+        <div class="deadline-box">
+            <div class="deadline-header">
+                <h2>Bloc 10: NoSQL</h2>
+                <span class="deadline-tag">Representación gráfica de las tablas relacionales</span>
+            </div>
+
+            <h3>1. Introducció</h3>
+<p>Les bases de dades NoSQL, estan programades per treballar amb grans quantitats de dades, i molt escalables, ja que es poden afegir i afegir més i més servidors arreu del món per anar augmentant el volum de dades accessibles</p>
+<p>Està principalment creat per fer consultes, i les fa a una eficiencia molt alta, al contrari de les actualitzacions.</p>
+<p><strong>Teorema CAP</strong> diu que de les següents propietats(només són compatibles dos alhora), el NoSQL prioritza la disponibilitat quan hi ha una partició de xarxa, abans que la consistència</p>
+<ul><li><strong>Consistency (Consistència)</strong>: Tothom veu la mateixa dada alhora.</li>
+
+<li><strong>Availability (Disponibilitat)</strong>: El sistema sempre respon (encara que la dada sigui vella).</li>
+
+<li><strong>Partition Tolerance (Tolerància a Particions)</strong>: El sistema funciona encara que es talli el cable entre servidors.</li>
+</ul>
+
+<p>Com a propietats oposades a les <strong>ACID</strong> per al SQL, tenim les <strong>BASE</strong> per a les NoSQL:</p>
+<p>Aquestes ens donen poca consistència, prioritzen la disponibilitat, per lo tant les respostes aproximables són acceptables i és considerada optimista</p>
+
+<hr class="separador">
+
+<h3>2. Tipus d'estructures per a NoSQL</h3>
+<p>Els tipus de bases de dades NoSQL son:</p>
+<ul>
+  <li><strong>Key-Value Stores</strong>: Format per parelles de key-value, on el value és normalment un JSON que guarda informació</li>
+  <figure><img src="BD/IMG_NoSQL/key.png" alt="granul">
+  <figcaption>Key-Value Stores</figcaption>
+  </figure>
+  <li><strong>Wide-Column Stores</strong>: les dades es guarden com en el model relacional, però el nom i format pot varirar d'una fila a una altra</li>
+  <figure><img src="BD/IMG_NoSQL/wide.png" alt="granul">
+  <figcaption>Wide-Column Stores</figcaption>
+  </figure>
+  <li><strong>Document Stores</strong>: Es pot veure com una "millora" als Key-value, ja que son key-Doc, on Doc és un document XML o JSON, i molts hi han implementat SQL i les ACID.</li>
+  <figure><img src="BD/IMG_NoSQL/doc.png" alt="granul">
+  <figcaption>Document Stores</figcaption>
+  </figure>
+  <li><strong>Graph Databases</strong>: Per aplicacions que usen grafs per estructurar la seva informació</li>
+  <figure><img src="BD/IMG_NoSQL/usr.png" alt="granul">
+  <figcaption>Graph Databases</figcaption>
+  </figure>
+
+</ul>
+<hr class="separador">
+
+<h3>3. Relacionals (SQL) vs NoSQL</h3>
+
+<figure><img src="BD/IMG_NoSQL/resum.png" alt="granul">
+<figcaption>SQL vs NoSQL</figcaption>
+</figure>
+          </div>
+// Examens a repassar:
+Examen 10.01.2024 (pág. 142)
+Examen 14.06.2024 (pág. 159)
+Examen 09.01.2025 (pág. 176) - El más importante.
+
+
+
+
+        <div class="deadline-box">
+            <div class="deadline-header">
+                <h2>Bloque 1: UML</h2>
+                <span class="deadline-tag">Representación gráfica de las tablas relacionales</span>
+            </div>
+
+            <h3>1. Tipos de Relaciones</h3>
+            <p>La clave es traducir bien las cardinalidades y las asociaciones complejas:</p>
+            <table>
+                <tr>
+                    <th>Relación</th>
+                    <th>Traducción SQL</th>
+                </tr>
+                <tr>
+                    <td><strong>1:N</strong></td>
+                    <td>Propagar PK del lado "1" como FK al lado "N".</td>
+                </tr>
+                <tr>
+                    <td><strong>N:M</strong></td>
+                    <td>Crear TABLA NUEVA con las dos PKs como claves foráneas.</td>
+                </tr>
+                <tr>
+                    <td><strong>N-aria (Ternaria)</strong></td>
+                    <td>Siempre TABLA NUEVA. La PK depende de la cardinalidad (normalmente las 3 FKs).</td>
+                </tr>
+            </table>
+            <hr class="separador">
+
+            <h3>2. Relación Muchos a Muchos</h3>
+              <p>En las relaciones de * a *, siempre creamos una tabla <strong>nueva</strong> por cada relación
+                (ya sean dobles, triples o n-árias), donde las Primary Key de cada una forman la de la nueva.
+              </p><p>En caso de ser * a * a 1, la Primary Key estaría formada por los PK de las tablas con relación *.</p>
+              <p>En relaciones n-árias donde solo tenemos una tabla con *, significa que deberíamos escojer (en caso que haya 3) si
+              usamos una u otra para el PK, aunque obviamente la otra tabla también deberá estar declarada en los parámetros.</p>
+
+              <figure>
+                <img src="BD/img_UML/UMLmult.png" alt="Esquema UML Muchos a Muchos">
+                <figcaption>Traducción de Relación Muchos a Muchos (N:M)</figcaption>
+              </figure>
+
+              <hr class="separador">
+              <h3>3. Relación Recursiva</h3>
+
+
+            <p>En este tipo de assosiaciones, una misma classe interviene mas de una vez.</p>
+            <p>Igual que en las de multiples classes, las relaciones de * a * crean una tabla nueva, como vemos en el ejemplo de Compte.</p>
+            <figure>
+              <img src="BD/img_UML/UMLauto.png" alt="Esquema UML Auditor">
+              <figcaption>Relaciones Recursivas</figcaption>
+            </figure>
+
+            <div class="contenedor-codigos">
+
+              <pre class="codigo">
+                <code>
+  CREATE TABLE Compte (
+      id INT PRIMARY KEY,
+      nom VARCHAR(100)
+    );
+
+  CREATE TABLE Segueix
+      seguidor_id INT,
+      seguit_id   INT,
+
+      PRIMARY KEY (seguidor_id, seguit_id),
+
+      FOREIGN KEY (seguidor_id) REFERENCES Compte(id),
+      FOREIGN KEY (seguit_id)   REFERENCES Compte(id)
+    );
+              </code>
+            </pre>
+
+            <pre class="codigo">
+              <code>
+CREATE TABLE Persona (
+    id INT PRIMARY KEY,
+    nom VARCHAR(100),
+
+    mare_id INT NULL,
+
+    FOREIGN KEY (mare_id) REFERENCES Persona(id)
+);
+            </code>
+          </pre>
+        </div>
+        <hr class="separador">
+        <h3>4. Ejemplos y Exámenes de Práctica</h3>
+
+            <figure>
+              <img src="BD/img_UML/UMLextens.png" alt="Completo">
+              <figcaption>Ejemplo completo</figcaption>
+            </figure>
+            <div class="contenedor-codigos">
+
+              <pre class="codigoesq">
+                <code>
+  -- Tablas principales
+
+  CREATE TABLE Producte (
+      idProducte INT PRIMARY KEY,
+      nom VARCHAR(100),
+      preu DECIMAL(10,2)
+      -- otros atributos que pueda tener
+  );
+
+  CREATE TABLE Magatzem (
+      idMagatzem INT PRIMARY KEY,
+      nom VARCHAR(100),
+      ubicacio VARCHAR(200)
+      -- otros atributos
+  );
+
+  CREATE TABLE Professor (
+      idProfessor INT PRIMARY KEY,
+      nom VARCHAR(100),
+      email VARCHAR(100)
+      -- otros atributos
+  );
+
+  CREATE TABLE Aula (
+      idAula INT PRIMARY KEY,
+      nom VARCHAR(50),
+      capacitat INT
+      -- otros atributos
+  );
+
+  CREATE TABLE Grup (
+      idGrup INT PRIMARY KEY,
+      nom VARCHAR(50),
+      curs VARCHAR(50)
+      -- otros atributos
+  );
+
+  CREATE TABLE Horari (
+      idHorari INT PRIMARY KEY,
+      diaSetmana VARCHAR(20),
+      horaInici TIME,
+      horaFi TIME
+      -- otros atributos
+  );
+
+  -- Tabla para relación N:M entre Producte y Magatzem
+  CREATE TABLE Emmagatzematge (
+      idProducte INT,
+      idMagatzem INT,
+      quantitat INT NOT NULL,
+      PRIMARY KEY (idProducte, idMagatzem),
+      FOREIGN KEY (idProducte) REFERENCES Producte(idProducte),
+      FOREIGN KEY (idMagatzem) REFERENCES Magatzem(idMagatzem)
+  );
+
+  -- Tabla para relación 1:N entre Professor y Classe
+  CREATE TABLE Classe (
+      idClasse INT PRIMARY KEY,
+      durada INT NOT NULL,
+      idProfessor INT NOT NULL,
+      -- otros atributos de Classe
+      FOREIGN KEY (idProfessor) REFERENCES Professor(idProfessor)
+  );
+
+  -- Tabla para relación ternaria Aula-Grup-Horari (asociada a Classe)
+  CREATE TABLE EsFaClasse (
+      idClasse INT,
+      idAula INT,
+      idGrup INT,
+      idHorari INT,
+      PRIMARY KEY (idClasse, idAula, idGrup, idHorari),
+      -- La PK puede variar según la semántica exacta
+      FOREIGN KEY (idClasse) REFERENCES Classe(idClasse),
+      FOREIGN KEY (idAula) REFERENCES Aula(idAula),
+      FOREIGN KEY (idGrup) REFERENCES Grup(idGrup),
+      FOREIGN KEY (idHorari) REFERENCES Horari(idHorari)
+  );
+</code></pre></div>
+<div class="exam-ref">
+    <strong>📝 Ejercicios Obligatorios:</strong><br>
+    - Ej. 5 (pág. 9), Ej. 2 (pág. 22), Ej. 6 (pág. 156).<br>
+</div>
+
+<hr class="separador">
+<h3>5. Resumen</h3>
+
+    <figure>
+      <img src="BD/img_UML/UMLResum.png" alt="Resumen">
+    </figure>
+        </div>
+
+
+
+
+
+        <div class="deadline-box">
+            <div class="deadline-header">
+                <h2>Bloque 2:Álgebra Relacional</h2>
+                <span class="deadline-tag">Patrones lógicos </span>
+            </div>
+
+            <h3>Operadores Básicos</h3>
+            <ul>
+                <li><strong>Unión:</strong> R = T U S</li>
+                <li><strong>Reanombramiento:</strong> R = T {modul -> modul2, num -> num2} //Se usa para crear repetidos y comparar </li>
+                <li><strong>Intersección:</strong> R = T ∩ S</li>
+                <li><strong>Diferencia:</strong> R = T - S</li>
+                <li><strong>Producto Cartesiano:</strong> R = T x S</li>
+                <li><strong>Selección:</strong> R = T(modul=‘B2’ and superfície>16)</li>
+                <li><strong>Proyección:</strong> R = T[modul, num]</li>
+                <li><strong>Com:</strong> </li>
+
+                </ul>
+
+            <div class="exam-ref">
+                <strong>📝 Ejercicios Obligatorios:</strong><br>
+                - SQL: Ej. 1.1 y 1.2 (pág. 1), Ej. 1 (pág. 52).<br>
+                - Seguridad: Diagramas Grant/Revoke Ej. 2.2 (pág. 13).
+            </div>
+        </div>
+
+
+
+
+
+    </main>
+
+</body>
+</html>
